@@ -1,566 +1,115 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Portal de Herramientas Digitales del CESFAM La Unión. Acceso centralizado a sistemas clínicos, administrativos y de soporte del Departamento de Salud Municipal.">
-  <meta name="author" content="Área de Informática - CESFAM La Unión">
-  <meta name="theme-color" content="#0F172A">
-
-
-  <meta property="og:title" content="CESFAM La Unión — Portal de Herramientas Digitales">
-  <meta property="og:description" content="Acceso centralizado a sistemas clínicos, administrativos y de soporte.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_CL">
-
-  <title>CESFAM La Unión — Portal de Herramientas Digitales</title>
-
-
+  <meta name="description" content="Portal de herramientas digitales del CESFAM La Unión. Accesos clínicos, administrativos y de soporte, con búsqueda y favoritos.">
+  <meta name="theme-color" content="#0F1620">
+  <title>CESFAM La Unión — Herramientas Digitales</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-
-
-  <link rel="stylesheet" href="css/styles.css?v=20261005-dark3d5">
-  <link rel="stylesheet" href="css/speedtest-widget.css?v=20261030-speed2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css?v=20261111-raiz1">
+  <link rel="stylesheet" href="styles.css?v=20261111-raiz1">
+  <script src="icons.js?v=20261111-raiz1" defer></script>
+  <script src="model.js?v=20261111-raiz1" defer></script>
+  <script src="app.js?v=20261111-raiz1" defer></script>
+  <script src="motion.js?v=20261111-raiz1" defer></script>
+  <script src="commands.js?v=20261111-raiz1" defer></script>
 </head>
-
 <body>
-
-
-  <header class="header" id="header">
-    <!-- Top Bar: Clock (tema único oscuro, sin selector de tema) -->
-    <div class="header-top-bar">
-      <div class="header-top-inner">
-        <div class="header-clock">
-          <span class="clock-date" id="clock-date"></span>
-          <span class="clock-separator"></span>
-          <span class="clock-time" id="clock-time"></span>
-        </div>
-        <div class="header-actions">
-          <a href="activar-2FA-CORE.pdf" target="_blank" rel="noopener" class="header-alert"
-            aria-label="Atención: activa la verificación en 2 pasos de tu cuenta CORE. Abrir guía">
-            <span class="header-alert-dot" aria-hidden="true"></span>
-            <span class="header-alert-kicker">Atención</span>
-            <span class="header-alert-text">Activa el 2FA en <strong>CORE</strong></span>
-            <span class="header-alert-cta">Ver guía
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-            </span>
-          </a>
-        </div>
+  <a class="skip-link" href="#main">Saltar al directorio</a>
+  <header class="portal-header">
+    <div class="identity-bar shell">
+      <a href="./" class="brand" aria-label="CESFAM La Unión, inicio"><img src="img/logo-symbol-white.png" width="33" height="45" alt=""><span class="brand-text"><strong>CESFAM <span>LA UNIÓN</span></strong><small>DR. ALFREDO GANTZ MANN</small></span></a>
+      <div class="identity-actions">
+        <div class="clock"><time id="today"></time><span class="clock-divider" aria-hidden="true"></span><time id="clock-time" aria-label="Hora en La Unión"></time></div>
+        <button id="motion-toggle" class="icon-button" type="button" aria-label="Pausar efectos" aria-pressed="false" title="Pausar efectos"><span data-icon="pause"></span></button>
+        <button id="menu-toggle" class="icon-button mobile-menu" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="services-nav"><span data-icon="menu"></span></button>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════
-         NAVBAR — 5 Quick Actions
-         ════════════════════════════════════════ -->
-    <nav class="navbar" id="navbar" aria-label="Accesos rápidos">
-      <div class="navbar-inner">
-        <a href="https://cesfamtic.com/Universo/" target="_blank" rel="noopener" class="nav-btn nav-btn--gold">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path
-              d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-          </svg>
-          <span class="nav-label">UNIVERSO CESFAM</span>
-        </a>
-        <a href="https://cesfamtic.com/directorio" target="_blank" rel="noopener" class="nav-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-          <span class="nav-label">Teléfonos</span>
-        </a>
-        <a href="https://soporte.cesfamtic.com/" target="_blank" rel="noopener" class="nav-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <circle cx="12" cy="12" r="4" />
-            <path d="M4.93 4.93l4.24 4.24m5.66 5.66l4.24 4.24M4.93 19.07l4.24-4.24m5.66-5.66l4.24-4.24" />
-          </svg>
-          <span class="nav-label">Mesa de Ayuda TI</span>
-        </a>
-        <a href="https://bloqueapp-f3a22.web.app" target="_blank" rel="noopener" class="nav-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4" />
-          </svg>
-          <span class="nav-label">BloqueApp</span>
-        </a>
-        <a href="https://cesfamtic.com/eterniti" target="_blank" rel="noopener" class="nav-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path
-              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-          <span class="nav-label">Intranet TI</span>
-        </a>
-        <a href="https://cesfamtic.com/cupos-cesfam" target="_blank" rel="noopener" class="nav-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path
-              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-          <span class="nav-label">Cupos</span>
-        </a>
-      </div>
-    </nav>
-
-
-    <div class="header-main">
-      <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
-      <div class="header-main-inner">
-        <div class="header-brand">
-          <img src="img/cesfam-logo-720.webp" alt="CESFAM La Unión — Centro de Salud Familiar Dr. Alfredo Gantz Mann"
-            class="header-logo" width="720" height="720" decoding="async">
-          <div class="header-identity">
-            <span class="header-eyebrow">Portal institucional</span>
-            <h1>Herramientas Digitales</h1>
-            <p>CESFAM Dr. Alfredo Gantz Mann · La Unión</p>
+    <div class="nav-band">
+      <nav class="services-nav shell" id="services-nav" aria-label="Accesos rápidos">
+        <a class="nav-link nav-link--gold" href="https://cesfamtic.com/Universo/" target="_blank" rel="noopener noreferrer"><span data-icon="sparkles"></span><span>UNIVERSO CESFAM</span><span class="sr-only"> (nueva pestaña)</span></a>
+        <a class="nav-link" href="https://cesfamtic.com/directorio" target="_blank" rel="noopener noreferrer"><span data-icon="phone"></span><span>Teléfonos</span><span class="sr-only"> (nueva pestaña)</span></a>
+        <a class="nav-link" href="https://soporte.cesfamtic.com/" target="_blank" rel="noopener noreferrer"><span data-icon="lifeBuoy"></span><span>Mesa de Ayuda TI</span><span class="sr-only"> (nueva pestaña)</span></a>
+        <a class="nav-link" href="https://bloqueapp-f3a22.web.app/" target="_blank" rel="noopener noreferrer"><span data-icon="calendarX"></span><span>BloqueApp</span><span class="sr-only"> (nueva pestaña)</span></a>
+        <a class="nav-link" href="https://cesfamtic.com/eterniti" target="_blank" rel="noopener noreferrer"><span data-icon="monitor"></span><span>Intranet TI</span><span class="sr-only"> (nueva pestaña)</span></a>
+        <button class="nav-link nav-link--cupos" id="cupos-open" data-cupos-open type="button"><span data-icon="calendar"></span><span>Ver cupos disponibles</span><span data-icon="chevronRight"></span></button>
+      </nav>
+    </div>
+    <div class="portal-intro" id="portal-intro">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="intro-inner shell">
+        <div class="intro-main">
+          <div class="intro-title"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PORTAL INSTITUCIONAL</p><h1>HERRAMIENTAS<br><span>DIGITALES</span><span class="title-stop" aria-hidden="true">_</span></h1><p class="intro-description">Sistemas clínicos, gestión y soporte. Un solo punto de acceso.</p></div>
+          <div class="search-workspace">
+            <div class="search-label-row"><label for="tool-search">¿Qué herramienta necesitas?</label><span id="catalog-size">Cargando directorio</span></div>
+            <search class="search-box" aria-label="Buscador del directorio"><span data-icon="search" class="search-symbol"></span><input id="tool-search" type="search" placeholder="RAS, exámenes, licencias…" aria-label="Buscar herramientas" aria-controls="tool-list" aria-describedby="search-hint" spellcheck="false" autocomplete="off"><button class="icon-button" id="clear-search" type="button" aria-label="Limpiar búsqueda" hidden><span data-icon="x"></span></button><button class="command-trigger" data-command-open type="button" aria-label="Abrir acceso rápido, Control K" title="Acceso rápido por teclado"><kbd>Ctrl K</kbd></button></search>
+            <p class="search-hint" id="search-hint"><span>Busca por nombre, función o acceso de contingencia.</span><button data-command-open type="button">Acceso rápido <span data-icon="arrowRight"></span></button></p>
           </div>
         </div>
-
-        <div class="header-right">
-          <!-- Live KPI / Status dot -->
-          <div class="system-status-pill">
-            <span class="status-dot"></span>
-            <span class="status-text">Sistemas Operativos</span>
-          </div>
-
-          <!-- Integrated Search bar in Header -->
-          <div class="header-search-container">
-            <div class="search-bar">
-              <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg>
-              <input type="text" id="search-input" class="search-input" placeholder="Buscar herramientas (Ctrl+K)"
-                autocomplete="off" aria-label="Buscar herramientas. Atajo: Control K o tecla barra">
-              <kbd class="search-kbd-hint" aria-hidden="true">Ctrl K</kbd>
-              <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Resultados de búsqueda">
-              </div>
+        <!-- Vista explosionada del directorio: cada placa es un área y sus teselas son sus herramientas.
+             Las placas son decorativas para lectores de pantalla; los botones de la leyenda filtran. -->
+        <div class="stack-scene" id="stack-scene" data-active="all">
+          <div class="stack-stage" aria-hidden="true">
+            <div class="stack">
+              <div class="stack-floor"></div>
+              <div class="stack-layer" data-layer="support" data-tone="support" data-n="0" style="--n:0"><div class="stack-tiles"></div></div>
+              <div class="stack-layer" data-layer="admin" data-tone="admin" data-n="1" style="--n:1"><div class="stack-tiles"></div></div>
+              <div class="stack-layer" data-layer="clinico" data-tone="clinico" data-n="2" style="--n:2"><div class="stack-tiles"></div></div>
             </div>
+            <span class="stack-guide" data-corner="left"></span><span class="stack-guide" data-corner="near"></span><span class="stack-guide" data-corner="right"></span>
           </div>
+          <ul class="stack-legend" aria-label="Explorar el directorio por área">
+            <li data-tone="clinico" data-n="2" style="--n:2"><button class="stack-key" data-category="clinico" type="button" aria-pressed="false"><span class="stack-key-count" data-count="clinico">—</span><span class="stack-key-text"><strong>Clínico</strong><small>Atención y registros</small></span><span data-icon="arrowRight"></span></button></li>
+            <li data-tone="admin" data-n="1" style="--n:1"><button class="stack-key" data-category="admin" type="button" aria-pressed="false"><span class="stack-key-count" data-count="admin">—</span><span class="stack-key-text"><strong>CESFAM</strong><small>Gestión interna</small></span><span data-icon="arrowRight"></span></button></li>
+            <li data-tone="support" data-n="0" style="--n:0"><button class="stack-key" data-category="support" type="button" aria-pressed="false"><span class="stack-key-count" data-count="support">—</span><span class="stack-key-text"><strong>Soporte</strong><small>Ayuda y conectividad</small></span><span data-icon="arrowRight"></span></button></li>
+          </ul>
         </div>
       </div>
     </div>
+    <div class="notice-band"><div class="notice-inner shell"><div class="core-notice"><span data-icon="shield"></span><p><strong>Activa el 2FA en CORE.</strong> Protege tu cuenta institucional.</p><a href="activar-2FA-CORE.pdf" target="_blank" rel="noopener noreferrer">Ver guía <span data-icon="arrowRight"></span><span class="sr-only"> (PDF, nueva pestaña)</span></a></div><div class="notice-actions"><button class="exam-shortcut" data-tool-id="visor" type="button"><span class="exam-shortcut-icon" data-icon="fileSearch"></span><span class="exam-shortcut-text"><strong>Exámenes<span class="exam-shortcut-scope"> HLU / HRB</span></strong><small>Elige la plataforma según la fecha</small></span><span data-icon="chevronRight"></span></button><button class="cupos-quick" data-cupos-open type="button"><span data-icon="calendar"></span> Ver cupos</button></div></div></div>
   </header>
 
-
-  <div class="banner" id="contingency-banner" role="alert">
-    <div class="banner-inner">
-      <div class="banner-content">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-          <path d="M12 9v4M12 17h.01" />
-        </svg>
-        <p>Atención: para claves de acceso, comunícate con tu referente o jefatura SOME. La fecha de toma del examen
-          determina la plataforma que debes utilizar.</p>
+  <main id="main" tabindex="-1">
+    <section id="directory" aria-labelledby="directory-title" aria-busy="true">
+      <div class="directory-bar"><div class="directory-bar-inner shell">
+        <div class="directory-heading"><p class="eyebrow">DIRECTORIO OPERATIVO</p><div><h2 id="directory-title">ACCESOS DEL SISTEMA</h2><span id="result-count" role="status" aria-live="polite" aria-atomic="true">Cargando…</span></div></div>
+        <div class="directory-controls">
+          <div class="filters" role="group" aria-label="Filtrar herramientas por categoría"><button class="filter active" data-category="all" aria-pressed="true" type="button">Todas <span data-count="all">—</span></button><button class="filter" data-category="clinico" aria-pressed="false" type="button">Clínico <span data-count="clinico">—</span></button><button class="filter" data-category="admin" aria-pressed="false" type="button">CESFAM <span data-count="admin">—</span></button><button class="filter" data-category="support" aria-pressed="false" type="button">Soporte <span data-count="support">—</span></button></div>
+          <button class="favorites-filter" id="favorites-filter" type="button" aria-pressed="false"><span data-icon="star"></span><span>Favoritos</span><span id="favorite-count">0</span></button>
+          <div class="view-switch" role="group" aria-label="Vista del directorio"><button class="icon-button active" data-view="grid" type="button" aria-label="Vista de tarjetas" aria-pressed="true" title="Tarjetas"><span data-icon="grid"></span></button><button class="icon-button" data-view="list" type="button" aria-label="Vista de lista" aria-pressed="false" title="Lista compacta"><span data-icon="list"></span></button></div>
+        </div>
+      </div></div>
+      <div class="directory-body shell">
+        <div class="active-search" id="active-search" hidden><p id="search-summary"></p><button id="reset-filters" type="button">Restablecer filtros <span data-icon="x"></span></button></div>
+        <ul class="tool-grid" id="tool-list" data-view="grid"></ul>
+        <div id="empty-state" class="empty-state" hidden><span id="empty-icon" data-icon="search"></span><h3 id="empty-title"></h3><p id="empty-description"></p><button id="empty-reset" class="primary-button" type="button">Ver todas las herramientas <span data-icon="arrowRight"></span></button></div>
+        <div id="load-error" class="empty-state" role="alert" hidden><span data-icon="alertTri"></span><h3>No se pudo cargar el directorio</h3><p>Comprueba tu conexión. Los servicios del menú siguen disponibles.</p><button id="retry-load" class="primary-button" type="button">Volver a intentar</button></div>
+        <div class="directory-notes"><p><span data-icon="network"></span> <strong>Red interna</strong> requiere conexión a la red institucional.</p><p><span data-icon="externalLink"></span> Los sistemas se abren en una nueva pestaña.</p></div>
       </div>
-      <div class="banner-actions">
-        <a href="https://10.4.59.192:8445/login" target="_blank" rel="noopener" class="banner-btn">Exámenes HLU</a>
-        <a href="https://10.4.57.97:8445/login" target="_blank" rel="noopener"
-          class="banner-btn banner-btn--primary">Exámenes HRB</a>
-        <button class="banner-close" id="banner-close" aria-label="Cerrar aviso">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-
-  <section class="filters-section" id="filters-section" aria-label="Filtros de herramientas">
-    <div class="filters-inner">
-      <div class="filters-heading" data-rv>
-        <span class="filters-kicker">Directorio operativo</span>
-        <h2>Accesos del sistema</h2>
-        <p>Selecciona una categoría o busca una herramienta por nombre.</p>
-      </div>
-      <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filtrar por categoría">
-        <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">Todos</button>
-        <button class="filter-pill" data-filter="clinico" role="tab" aria-selected="false">Clínico</button>
-        <button class="filter-pill" data-filter="admin" role="tab" aria-selected="false">CESFAM</button>
-        <button class="filter-pill" data-filter="support" role="tab" aria-selected="false">Soporte</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════
-       DASHBOARD — Card Grid
-       ════════════════════════════════════════ -->
-  <main class="dashboard" id="dashboard">
-    <div class="dashboard-inner">
-      <div class="card-grid" id="card-grid" role="list">
-        <!-- Cards rendered dynamically by JS -->
-      </div>
-
-      <div class="no-results" id="no-results" aria-live="polite">
-        <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.35-4.35M13.5 8.5l-5 5M8.5 8.5l5 5" />
-        </svg>
-        <h3>Sin resultados</h3>
-        <p>No se encontraron herramientas con ese criterio de búsqueda.</p>
-      </div>
-    </div>
+    </section>
+    <noscript><div class="shell no-script"><h2>Activa JavaScript para buscar y guardar favoritos.</h2><p>Puedes abrir <a href="https://www.rasvaldivia.cl" target="_blank" rel="noopener noreferrer">RAS</a>, <a href="https://www.hbvaldivia.cl/core/" target="_blank" rel="noopener noreferrer">CORE</a> y la <a href="https://soporte.cesfamtic.com/" target="_blank" rel="noopener noreferrer">Mesa de Ayuda</a>.</p></div></noscript>
   </main>
 
-
-  <footer class="footer" id="footer">
-    <div class="footer-inner">
-      <!-- Col 1: Brand -->
-      <div class="footer-brand" data-rv>
-        <img src="img/cesfam-logo-720.webp" alt="CESFAM La Unión — Centro de Salud Familiar Dr. Alfredo Gantz Mann"
-          class="footer-logo" width="720" height="720" loading="lazy" decoding="async">
-        <p>Portal de herramientas digitales.<br>Área de Informática.</p>
-      </div>
-
-
-      <div class="footer-col" data-rv>
-        <h4>Contacto</h4>
-        <ul>
-          <li>
-            <a href="mailto:informacionescesfamlaunion@gmail.com">informacionescesfamlaunion@gmail.com</a>
-          </li>
-          <li>
-            <a href="mailto:some@munilaunion.cl">some@munilaunion.cl</a>
-          </li>
-          <li><span>La Unión, Los Ríos</span></li>
-        </ul>
-      </div>
-
-
-      <div class="footer-col" data-rv>
-        <h4>Institucional</h4>
-        <ul>
-          <li><a href="https://minsal.cl" target="_blank" rel="noopener">minsal.cl</a></li>
-          <li><a href="https://fonasa.cl" target="_blank" rel="noopener">fonasa.cl</a></li>
-          <li><a href="https://gob.cl" target="_blank" rel="noopener">gob.cl</a></li>
-          <li><a href="https://cesfamtic.com" target="_blank" rel="noopener">cesfamtic.com</a></li>
-        </ul>
-      </div>
-
-
-      <div class="footer-col" data-rv>
-        <h4>CESFAM Redes</h4>
-        <div class="footer-social-links">
-          <a href="https://facebook.com/cesfamlu" target="_blank" rel="noopener" class="footer-social-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-            </svg>
-            Facebook
-          </a>
-          <a href="https://youtube.com/@cesfamlu" target="_blank" rel="noopener" class="footer-social-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path
-                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
-              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
-            </svg>
-            YouTube
-          </a>
-          <a href="https://instagram.com/cesfamlu" target="_blank" rel="noopener" class="footer-social-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" />
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-            </svg>
-            Instagram
-          </a>
-          <a href="https://cesfamlu.github.io/FormularioSoporte" target="_blank" rel="noopener"
-            class="footer-social-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path
-                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-            </svg>
-            Soporte TI
-          </a>
-        </div>
-      </div>
+  <footer class="portal-footer">
+    <div class="support-strip shell"><div><span data-icon="headphones"></span><p><strong>¿Un sistema no responde?</strong><span>El equipo de Informática está para ayudarte.</span></p></div><div><button class="outline-button" id="speed-open" type="button"><span data-icon="activity"></span> Test de velocidad</button><a class="primary-button" href="https://soporte.cesfamtic.com/" target="_blank" rel="noopener noreferrer">Mesa de Ayuda TI <span data-icon="arrowRight"></span><span class="sr-only"> (nueva pestaña)</span></a></div></div>
+    <div class="footer-main shell">
+      <div class="footer-brand"><img src="img/logo-municipal-white.png" alt="Municipalidad de La Unión" width="150" height="80" loading="lazy"><p>CESFAM Dr. Alfredo Gantz Mann<br>Departamento de Salud Municipal</p></div>
+      <div class="footer-column"><h3>CONTACTO</h3><a href="mailto:informacionescesfamlaunion@gmail.com">informacionescesfamlaunion@gmail.com</a><a href="mailto:some@munilaunion.cl">some@munilaunion.cl</a><p>La Unión, Región de Los Ríos</p></div>
+      <nav class="footer-column" aria-label="Enlaces institucionales"><h3>INSTITUCIONAL</h3><a href="https://minsal.cl" target="_blank" rel="noopener noreferrer">MINSAL<span class="sr-only"> (nueva pestaña)</span></a><a href="https://fonasa.cl" target="_blank" rel="noopener noreferrer">FONASA<span class="sr-only"> (nueva pestaña)</span></a><a href="https://gob.cl" target="_blank" rel="noopener noreferrer">Gobierno de Chile<span class="sr-only"> (nueva pestaña)</span></a><a href="https://cesfamtic.com" target="_blank" rel="noopener noreferrer">CESFAM TIC<span class="sr-only"> (nueva pestaña)</span></a></nav>
+      <nav class="footer-column" aria-label="Redes y soporte"><h3>CESFAM EN RED</h3><a href="https://facebook.com/cesfamlu" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (nueva pestaña)</span></a><a href="https://youtube.com/@cesfamlu" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (nueva pestaña)</span></a><a href="https://instagram.com/cesfamlu" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (nueva pestaña)</span></a><a href="https://cesfamlu.github.io/FormularioSoporte" target="_blank" rel="noopener noreferrer">Formulario de soporte<span class="sr-only"> (nueva pestaña)</span></a></nav>
     </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 CESFAM La Unión · Departamento de Salud Municipal · Área de Informática</p>
-    </div>
+    <div class="footer-bottom shell"><span>© <span id="year">2026</span> CESFAM La Unión · Área de Informática</span><a href="original/">Versión anterior del portal <span data-icon="arrowRight"></span></a></div>
   </footer>
 
-  <!-- ════════════════════════════════════════
-       COMMAND PALETTE (Ctrl+K)
-       ════════════════════════════════════════ -->
-  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Paleta de comandos" hidden>
-    <div class="cmdk-backdrop" data-cmdk-close></div>
-    <div class="cmdk-panel" role="document">
-      <div class="cmdk-search">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.35-4.35" />
-        </svg>
-        <input type="text" id="cmdk-input" class="cmdk-input"
-          placeholder="Buscar herramientas, accesos, contingencias..." autocomplete="off"
-          aria-label="Buscar herramienta" aria-controls="cmdk-list">
-        <kbd class="cmdk-esc">Esc</kbd>
-      </div>
-      <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Resultados"></div>
-      <div class="cmdk-footer">
-        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
-        <span><kbd>Enter</kbd> abrir</span>
-        <span><kbd>Esc</kbd> cerrar</span>
-      </div>
-    </div>
-  </div>
-
-
-  <script src="js/app.js?v=20261005-dark3d5"></script>
-
-
-  <!-- Visor flotante de cupos CESFAM -->
-  <style>
-    .cupos-widget {
-      --gap: 20px;
-      position: fixed;
-      z-index: 2147483000;
-      right: var(--gap);
-      bottom: var(--gap);
-      width: min(400px, calc(100vw - 32px));
-    }
-
-    .cupos-widget[data-position="bottom-left"] {
-      right: auto;
-      left: var(--gap);
-    }
-
-    .cupos-widget[data-position="top-right"] {
-      top: var(--gap);
-      bottom: auto;
-    }
-
-    .cupos-widget[data-position="top-left"] {
-      top: var(--gap);
-      right: auto;
-      bottom: auto;
-      left: var(--gap);
-    }
-
-    .cupos-widget__toolbar {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 6px;
-    }
-
-    .cupos-widget__options {
-      position: relative;
-    }
-
-    .cupos-widget__button,
-    .cupos-widget__restore {
-      border: 1px solid rgba(255, 255, 255, .22);
-      border-radius: 999px;
-      color: #fff;
-      background: #0b315f;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
-      font: 700 12px/1 system-ui, sans-serif;
-      cursor: pointer;
-    }
-
-    .cupos-widget__button {
-      min-height: 32px;
-      padding: 0 12px;
-    }
-
-    .cupos-widget__button:hover,
-    .cupos-widget__restore:hover {
-      background: #15579f;
-    }
-
-    .cupos-widget__menu {
-      position: absolute;
-      top: 38px;
-      right: 0;
-      z-index: 5;
-      width: 205px;
-      padding: 12px;
-      border: 1px solid #aabed7;
-      border-radius: 12px;
-      color: #14233c;
-      background: #fff;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, .28);
-      font: 600 12px system-ui, sans-serif;
-    }
-
-    .cupos-widget__menu label {
-      display: block;
-      margin-bottom: 6px;
-      color: #38506f;
-    }
-
-    .cupos-widget__menu select,
-    .cupos-widget__hide {
-      width: 100%;
-      min-height: 34px;
-      border-radius: 7px;
-      font: 600 12px system-ui, sans-serif;
-    }
-
-    .cupos-widget__menu select {
-      padding: 0 8px;
-      border: 1px solid #b8c9df;
-      color: #14233c;
-      background: #fff;
-    }
-
-    .cupos-widget__hide {
-      margin-top: 8px;
-      border: 1px solid #b43b3b;
-      color: #922525;
-      background: #fff7f7;
-      cursor: pointer;
-    }
-
-    .cupos-widget__hide:hover {
-      color: #fff;
-      background: #a52b2b;
-    }
-
-    .cupos-cesfam-frame {
-      display: block;
-      width: 100%;
-      height: 382px;
-      border: 0;
-      background: transparent;
-    }
-
-    .cupos-widget.is-hidden .cupos-widget__panel {
-      display: none;
-    }
-
-    .cupos-widget.is-hidden {
-      width: auto;
-    }
-
-    .cupos-widget__restore {
-      min-height: 40px;
-      padding: 0 15px;
-    }
-
-    @media (max-width: 480px) {
-      .cupos-widget {
-        --gap: 12px;
-        width: calc(100vw - 24px);
-      }
-
-      .cupos-cesfam-frame {
-        height: 174px;
-      }
-    }
-  </style>
-
-  <section class="cupos-widget" id="cupos-widget" data-position="bottom-right">
-    <div class="cupos-widget__panel">
-      <div class="cupos-widget__toolbar">
-        <div class="cupos-widget__options">
-          <button class="cupos-widget__button" id="cupos-options" type="button">
-            Opciones
-          </button>
-
-          <div class="cupos-widget__menu" id="cupos-menu" hidden>
-            <label for="cupos-position">Ubicación del visor</label>
-
-            <select id="cupos-position">
-              <option value="bottom-right">Abajo a la derecha</option>
-              <option value="bottom-left">Abajo a la izquierda</option>
-              <option value="top-right">Arriba a la derecha</option>
-              <option value="top-left">Arriba a la izquierda</option>
-            </select>
-
-            <button class="cupos-widget__hide" id="cupos-hide" type="button">
-              Ocultar visor
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <iframe class="cupos-cesfam-frame" title="Disponibilidad de cupos CESFAM"
-        src="https://www.cesfamtic.com/cupos-cesfam/widget-frame.php?v=8" loading="eager">
-      </iframe>
-    </div>
-
-    <button class="cupos-widget__restore" id="cupos-restore" type="button" hidden>
-      Mostrar cupos
-    </button>
-  </section>
-
-  <script>
-    (() => {
-      const key = 'cesfam-cupos-widget-settings';
-      const widget = document.getElementById('cupos-widget');
-      const options = document.getElementById('cupos-options');
-      const menu = document.getElementById('cupos-menu');
-      const position = document.getElementById('cupos-position');
-      const hide = document.getElementById('cupos-hide');
-      const restore = document.getElementById('cupos-restore');
-
-      const settings = JSON.parse(
-        localStorage.getItem(key) ||
-        '{"position":"bottom-right","hidden":false}'
-      );
-
-      function apply() {
-        widget.dataset.position = settings.position;
-        widget.classList.toggle('is-hidden', settings.hidden);
-        position.value = settings.position;
-        restore.hidden = !settings.hidden;
-        menu.hidden = true;
-      }
-
-      function save() {
-        localStorage.setItem(key, JSON.stringify(settings));
-        apply();
-      }
-
-      options.addEventListener('click', () => {
-        menu.hidden = !menu.hidden;
-      });
-
-      position.addEventListener('change', () => {
-        settings.position = position.value;
-        save();
-      });
-
-      hide.addEventListener('click', () => {
-        settings.hidden = true;
-        save();
-      });
-
-      restore.addEventListener('click', () => {
-        settings.hidden = false;
-        save();
-      });
-
-      apply();
-    })();
-  </script>
-
-  <!-- Test de velocidad flotante -->
-  <script src="js/speedtest-widget.js?v=20261030-speed2"></script>
+  <dialog id="access-dialog" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><div class="dialog-top"><span class="eyebrow">ACCESOS DISPONIBLES</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar accesos"><span data-icon="x"></span></button></div><div class="dialog-identity"><span id="dialog-icon" aria-hidden="true"></span><div><h2 id="dialog-title"></h2><p id="dialog-description"></p></div></div><p id="exam-help" class="context-notice" hidden>Elige según la fecha de toma del examen. Para claves, comunícate con tu referente o jefatura SOME.</p><ul id="access-list" class="access-list"></ul><p class="dialog-note"><span data-icon="externalLink"></span> <span>Los accesos se abren en una nueva pestaña.</span><span class="key-hint">Pulsa su número para abrir uno.</span></p></dialog>
+  <dialog id="command-dialog" class="dialog command-dialog" aria-labelledby="command-title"><div class="dialog-top"><h2 id="command-title">ACCESO RÁPIDO</h2><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar acceso rápido"><span data-icon="x"></span></button></div><div class="command-search"><span data-icon="search"></span><input id="command-search" type="search" aria-label="Buscar un acceso rápido" placeholder="Herramienta, acceso o contingencia…" aria-controls="command-results" autocomplete="off" spellcheck="false"></div><p class="command-count" id="command-count" role="status" aria-live="polite"></p><ul class="command-results" id="command-results"></ul><div class="command-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div></dialog>
+  <dialog id="cupos-dialog" class="dialog cupos-dialog" aria-labelledby="cupos-title"><div class="dialog-top"><span class="eyebrow">CESFAM LA UNIÓN</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar cupos"><span data-icon="x"></span></button></div><h2 id="cupos-title">DISPONIBILIDAD DE CUPOS</h2><p class="dialog-description">Información del sistema de cupos del CESFAM.</p><div id="cupos-frame-mount"></div><a class="dialog-fallback" href="https://cesfamtic.com/cupos-cesfam" target="_blank" rel="noopener noreferrer">Abrir sistema de cupos <span data-icon="externalLink"></span><span class="sr-only"> (nueva pestaña)</span></a><p class="dialog-note">Si el visor no carga, utiliza el enlace al sistema.</p></dialog>
+  <dialog id="speed-dialog" class="dialog" aria-labelledby="speed-title"><div class="dialog-top"><span class="eyebrow">DIAGNÓSTICO DE CONEXIÓN</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar test de velocidad"><span data-icon="x"></span></button></div><h2 id="speed-title">TEST DE VELOCIDAD</h2><p class="dialog-description">Comprueba la conexión de este equipo.</p><p id="speed-load-status" role="status">Preparando el test…</p><div id="speed-mount"></div><a class="dialog-fallback" href="https://speed.cloudflare.com/" target="_blank" rel="noopener noreferrer">Abrir Cloudflare <span data-icon="externalLink"></span><span class="sr-only"> (nueva pestaña)</span></a></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
-
 </html>

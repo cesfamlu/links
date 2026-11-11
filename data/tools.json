@@ -105,7 +105,7 @@
     "id": "nuevo-1790276632927",
     "title": "Kratos",
     "icon": "mapFlag",
-    "desc": "Ingresa una descripción para el nuevo servicio",
+    "desc": "Acceso a la plataforma Kratos en la red institucional.",
     "category": "clinico",
     "badge": "NUEVO",
     "highlight": false,
@@ -114,7 +114,7 @@
   },
   {
     "id": "imed",
-    "title": "Imed",
+    "title": "IMED",
     "icon": "fileText",
     "desc": "Licencias médicas electrónicas",
     "category": "clinico",
@@ -127,7 +127,7 @@
     "id": "nuevo-1790346370945",
     "title": "Admin CUPOS",
     "icon": "shield",
-    "desc": "Ingresa una descripción para el nuevo servicio",
+    "desc": "Administración de cupos del CESFAM.",
     "category": "support",
     "badge": "NUEVO",
     "highlight": false,
@@ -149,7 +149,7 @@
     "id": "nuevo-1780339326033",
     "title": "Controles Infantiles",
     "icon": "globe",
-    "desc": "Ingresa una descripción para el nuevo servicio",
+    "desc": "Acceso al sistema de controles infantiles.",
     "category": "clinico",
     "badge": "NUEVO",
     "highlight": true,
@@ -158,9 +158,9 @@
   },
   {
     "id": "nuevo-1780346950855",
-    "title": "Informatica Gestión",
+    "title": "Informática Gestión",
     "icon": "monitor",
-    "desc": "Ingresa una descripción para el nuevo servicio",
+    "desc": "Herramientas de gestión del área de Informática.",
     "category": "support",
     "badge": "TI",
     "highlight": true,
@@ -179,7 +179,7 @@
     "url": "https://pni.minsal.cl/logueo.aspx"
   },
   {
-    "id": "nuevo-1780346950855",
+    "id": "midas",
     "title": "MIDAS",
     "icon": "globe",
     "desc": "Módulo Establecimientos de Salud",
@@ -222,14 +222,14 @@
   },
   {
     "id": "nuevo-1790337008208",
-    "title": "Mercado Publico",
+    "title": "Mercado Público",
     "icon": "shoppingBag",
-    "desc": "Ingresa una descripción para el nuevo servicio",
+    "desc": "Acceso al portal Mercado Público.",
     "category": "support",
     "badge": "NUEVO",
     "highlight": true,
     "type": "single",
-    "url": "https://www.mercadopublico.cl/Home "
+    "url": "https://www.mercadopublico.cl/Home"
   },
   {
     "id": "fonasa",
@@ -319,7 +319,7 @@
   },
   {
     "id": "epivigilia",
-    "title": "Epivigilia",
+    "title": "Epivigila",
     "icon": "activity",
     "desc": "Vigilancia epidemiológica MINSAL",
     "category": "clinico",

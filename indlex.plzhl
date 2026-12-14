@@ -1,5 +1,24 @@
 <!DOCTYPE html>
-
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal de herramientas digitales del CESFAM La Unión. Accesos clínicos, administrativos y de soporte, con búsqueda y favoritos.">
+  <meta name="theme-color" content="#0F1620">
+  <title>Hub Central · CESFAM La Unión</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-tokens.css?v=20261213-diseno1">
+  <link rel="stylesheet" href="styles.css?v=20261213-diseno2">
+  <script src="icons.js?v=20261111-raiz1" defer></script>
+  <script src="model.js?v=20261111-raiz1" defer></script>
+  <script src="app.js?v=20261213-diseno2" defer></script>
+  <script src="motion.js?v=20261111-raiz1" defer></script>
+  <script src="commands.js?v=20261213-diseno2" defer></script>
+</head>
 <body>
   <a class="skip-link" href="#main">Saltar al catálogo</a>
   <header class="portal-header">
@@ -46,7 +65,8 @@
           <ul class="stack-legend" aria-label="Explorar el catálogo por área">
             <li data-tone="clinico" data-n="2" style="--n:2"><button class="stack-key" data-category="clinico" type="button" aria-pressed="false"><span class="stack-key-count" data-count="clinico">—</span><span class="stack-key-text"><strong>Clínico</strong><small>Atención y registros</small></span><span data-icon="arrowRight"></span></button></li>
             <li data-tone="admin" data-n="1" style="--n:1"><button class="stack-key" data-category="admin" type="button" aria-pressed="false"><span class="stack-key-count" data-count="admin">—</span><span class="stack-key-text"><strong>CESFAM</strong><small>Gestión interna</small></span><span data-icon="arrowRight"></span></button></li>
-            <li data-tone="support" data-n="0" style="--n:0"><button class="stack-key" data-category="support" type="button" aria-pressed="false"><span class="stack-key-count" data-count="support">—</span><span class="stack-key-text">
+            <li data-tone="support" data-n="0" style="--n:0"><button class="stack-key" data-category="support" type="button" aria-pressed="false"><span class="stack-key-count" data-count="support">—</span><span class="stack-key-text"><strong>Soporte</strong><small>Ayuda y conectividad</small></span><span data-icon="arrowRight"></span></button></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -74,8 +94,24 @@
     <noscript><div class="shell no-script"><h2>Activa JavaScript para buscar y guardar favoritos.</h2><p>Puedes abrir <a href="https://www.rasvaldivia.cl" target="_blank" rel="noopener noreferrer">RAS</a>, <a href="https://www.hbvaldivia.cl/core/" target="_blank" rel="noopener noreferrer">CORE</a> y la <a href="https://soporte.cesfamlu.cl/" target="_blank" rel="noopener noreferrer">Mesa de Ayuda</a>.</p></div></noscript>
   </main>
 
+  <!-- Pie común cesfamlu.cl: el mismo de Universo, Soporte, Intranet TI, Directorio y Datos de Derivación. -->
+  <footer class="portal-footer">
+    <div class="portal-footer__inner shell">
+      <img class="portal-footer__logo" src="img/logo-salud-la-union.webp" width="665" height="160" alt="Departamento de Salud · Ilustre Municipalidad de La Unión" loading="lazy" decoding="async">
+      <nav class="portal-footer__links" aria-label="Pie de página">
+        <button id="speed-open" type="button">Test de velocidad</button>
+        <a href="https://soporte.cesfamlu.cl/" target="_blank" rel="noopener noreferrer">Mesa de Ayuda TI<span class="sr-only"> (nueva pestaña)</span></a>
+        <a href="mailto:informacionescesfamlaunion@gmail.com">Contacto</a>
+        <a href="original/">Versión anterior</a>
+      </nav>
+      <span class="portal-footer__meta">Hub Central · CESFAM Dr. Alfredo Gantz Mann · La Unión</span>
+    </div>
+  </footer>
 
-
+  <dialog id="access-dialog" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><div class="dialog-top"><span class="eyebrow">Accesos</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar accesos"><span data-icon="x"></span></button></div><div class="dialog-identity"><span id="dialog-icon" aria-hidden="true"></span><div><h2 id="dialog-title"></h2><p id="dialog-description"></p></div></div><p id="exam-help" class="context-notice" hidden>Elige según la fecha de toma del examen. Para claves, comunícate con tu referente o jefatura SOME.</p><ul id="access-list" class="access-list"></ul><p class="dialog-note"><span data-icon="externalLink"></span> <span>Los accesos se abren en una nueva pestaña.</span><span class="key-hint">Pulsa su número para abrir uno.</span></p></dialog>
+  <dialog id="command-dialog" class="dialog command-dialog" aria-labelledby="command-title"><div class="dialog-top"><h2 id="command-title">Acceso rápido</h2><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar acceso rápido"><span data-icon="x"></span></button></div><div class="command-search"><span data-icon="search"></span><input id="command-search" type="search" aria-label="Buscar un acceso rápido" placeholder="Herramienta, acceso o contingencia…" aria-controls="command-results" autocomplete="off" spellcheck="false"></div><p class="command-count" id="command-count" role="status" aria-live="polite"></p><ul class="command-results" id="command-results"></ul><div class="command-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div></dialog>
+  <dialog id="cupos-dialog" class="dialog cupos-dialog" aria-labelledby="cupos-title"><div class="dialog-top"><span class="eyebrow">CESFAM La Unión</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar cupos"><span data-icon="x"></span></button></div><h2 id="cupos-title">Cupos disponibles</h2><div id="cupos-frame-mount"></div><a class="dialog-fallback" href="https://cesfamlu.cl/cupos-cesfam/" target="_blank" rel="noopener noreferrer">Abrir sistema de cupos <span data-icon="externalLink"></span><span class="sr-only"> (nueva pestaña)</span></a><p class="dialog-note">Si el visor no carga, utiliza el enlace al sistema.</p></dialog>
+  <dialog id="speed-dialog" class="dialog" aria-labelledby="speed-title"><div class="dialog-top"><span class="eyebrow">Diagnóstico de conexión</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar test de velocidad"><span data-icon="x"></span></button></div><h2 id="speed-title">Test de velocidad</h2><p class="dialog-description">Comprueba la conexión de este equipo.</p><p id="speed-load-status" role="status">Preparando el test…</p><div id="speed-mount"></div><a class="dialog-fallback" href="https://speed.cloudflare.com/" target="_blank" rel="noopener noreferrer">Abrir Cloudflare <span data-icon="externalLink"></span><span class="sr-only"> (nueva pestaña)</span></a></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

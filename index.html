@@ -22,7 +22,7 @@
 <body>
   <a class="skip-link" href="#main">Saltar al catálogo</a>
   <header class="portal-header">
-   
+    <!-- Barra común de los sistemas cesfamlu.cl: mismas medidas que Universo y Soporte. -->
     <div class="portal-nav">
       <a href="./" class="portal-nav__brand"><img class="portal-nav__logo" src="img/logo-salud-la-union.webp" width="665" height="160" alt="" decoding="async"><span class="portal-nav__divider" aria-hidden="true"></span><span class="portal-nav__name">Hub Central</span></a>
       <nav class="services-nav" id="services-nav" aria-label="Sistemas">
@@ -50,7 +50,8 @@
             <p class="search-hint" id="search-hint"><span>Por nombre, función o acceso de contingencia.</span><button data-command-open type="button">Acceso rápido <span data-icon="arrowRight"></span></button></p>
           </div>
         </div>
- 
+        <!-- Vista explosionada del directorio: cada placa es un área y sus teselas son sus herramientas.
+             Las placas son decorativas para lectores de pantalla; los botones de la leyenda filtran. -->
         <div class="stack-scene" id="stack-scene" data-active="all">
           <div class="stack-stage" aria-hidden="true">
             <div class="stack">
@@ -93,6 +94,7 @@
     <noscript><div class="shell no-script"><h2>Activa JavaScript para buscar y guardar favoritos.</h2><p>Puedes abrir <a href="https://www.rasvaldivia.cl" target="_blank" rel="noopener noreferrer">RAS</a>, <a href="https://www.hbvaldivia.cl/core/" target="_blank" rel="noopener noreferrer">CORE</a> y la <a href="https://soporte.cesfamlu.cl/" target="_blank" rel="noopener noreferrer">Mesa de Ayuda</a>.</p></div></noscript>
   </main>
 
+  <!-- Pie común cesfamlu.cl: el mismo de Universo, Soporte, Intranet TI, Directorio y Datos de Derivación. -->
   <footer class="portal-footer">
     <div class="portal-footer__inner shell">
       <img class="portal-footer__logo" src="img/logo-salud-la-union.webp" width="665" height="160" alt="Departamento de Salud · Ilustre Municipalidad de La Unión" loading="lazy" decoding="async">
@@ -108,7 +110,7 @@
 
   <dialog id="access-dialog" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><div class="dialog-top"><span class="eyebrow">Accesos</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar accesos"><span data-icon="x"></span></button></div><div class="dialog-identity"><span id="dialog-icon" aria-hidden="true"></span><div><h2 id="dialog-title"></h2><p id="dialog-description"></p></div></div><p id="exam-help" class="context-notice" hidden>Elige según la fecha de toma del examen. Para claves, comunícate con tu referente o jefatura SOME.</p><ul id="access-list" class="access-list"></ul><p class="dialog-note"><span data-icon="externalLink"></span> <span>Los accesos se abren en una nueva pestaña.</span><span class="key-hint">Pulsa su número para abrir uno.</span></p></dialog>
   <dialog id="command-dialog" class="dialog command-dialog" aria-labelledby="command-title"><div class="dialog-top"><h2 id="command-title">Acceso rápido</h2><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar acceso rápido"><span data-icon="x"></span></button></div><div class="command-search"><span data-icon="search"></span><input id="command-search" type="search" aria-label="Buscar un acceso rápido" placeholder="Herramienta, acceso o contingencia…" aria-controls="command-results" autocomplete="off" spellcheck="false"></div><p class="command-count" id="command-count" role="status" aria-live="polite"></p><ul class="command-results" id="command-results"></ul><div class="command-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div></dialog>
-  <dialog id="cupos-dialog" class="dialog cupos-dialog" aria-labelledby="cupos-title"><div class="dialog-top"><span class="eyebrow">CESFAM La Unión</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar cupos"><span data-icon="x"></span></button></div><h2 id="cupos-title">Cupos disponibles</h2><div id="cupos-frame-mount"></div><a class="dialog-fallback" href="https://cesfamtic.com/cupos-cesfam" target="_blank" rel="noopener noreferrer">Abrir sistema de cupos <span data-icon="externalLink"></span><span class="sr-only"> (nueva pestaña)</span></a><p class="dialog-note">Si el visor no carga, utiliza el enlace al sistema.</p></dialog>
+  <dialog id="cupos-dialog" class="dialog cupos-dialog" aria-labelledby="cupos-title"><div class="dialog-top"><span class="eyebrow">CESFAM La Unión</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar cupos"><span data-icon="x"></span></button></div><h2 id="cupos-title">Cupos disponibles</h2><div id="cupos-frame-mount"></div><a class="dialog-fallback" href="https://cesfamlu.cl/cupos-cesfam/" target="_blank" rel="noopener noreferrer">Abrir sistema de cupos <span data-icon="externalLink"></span><span class="sr-only"> (nueva pestaña)</span></a><p class="dialog-note">Si el visor no carga, utiliza el enlace al sistema.</p></dialog>
   <dialog id="speed-dialog" class="dialog" aria-labelledby="speed-title"><div class="dialog-top"><span class="eyebrow">Diagnóstico de conexión</span><button class="icon-button" data-close-dialog type="button" aria-label="Cerrar test de velocidad"><span data-icon="x"></span></button></div><h2 id="speed-title">Test de velocidad</h2><p class="dialog-description">Comprueba la conexión de este equipo.</p><p id="speed-load-status" role="status">Preparando el test…</p><div id="speed-mount"></div><a class="dialog-fallback" href="https://speed.cloudflare.com/" target="_blank" rel="noopener noreferrer">Abrir Cloudflare <span data-icon="externalLink"></span><span class="sr-only"> (nueva pestaña)</span></a></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>

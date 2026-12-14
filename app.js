@@ -248,7 +248,7 @@
   $('#retry-load').addEventListener('click', loadTools);
   $('#menu-toggle').addEventListener('click', () => setMenu($('#menu-toggle').getAttribute('aria-expanded') !== 'true'));
   $$('[data-cupos-open]').forEach((button) => button.addEventListener('click', (event) => {
-    const frame = document.createElement('iframe'); frame.className = 'cupos-frame'; frame.title = 'Disponibilidad de cupos CESFAM'; frame.src = 'https://www.cesfamtic.com/cupos-cesfam/widget-frame.php?v=8';
+    const frame = document.createElement('iframe'); frame.className = 'cupos-frame'; frame.title = 'Disponibilidad de cupos CESFAM'; frame.src = 'https://cesfamlu.cl/cupos-cesfam/widget-frame.php?v=8';
     $('#cupos-frame-mount').replaceChildren(frame); setMenu(false); openDialog($('#cupos-dialog'), event.currentTarget);
   }));
   $('#speed-open').addEventListener('click', async (event) => {

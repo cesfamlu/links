@@ -85,7 +85,7 @@
     "icon": "bookOpen",
     "desc": "Repositorio web con documentos útiles para el CESFAM",
     "category": "admin",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": false,
     "type": "single",
     "url": "https://cesfamtic.com/BibliotecaCESFAM/"
@@ -96,7 +96,7 @@
     "icon": "send",
     "desc": "Datos útiles de derivación",
     "category": "admin",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": false,
     "type": "single",
     "url": "https://cesfamtic.com/derivar/"
@@ -107,7 +107,7 @@
     "icon": "mapFlag",
     "desc": "Acceso a la plataforma Kratos en la red institucional.",
     "category": "clinico",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": false,
     "type": "single",
     "url": "http://10.2.151.251"
@@ -129,7 +129,7 @@
     "icon": "shield",
     "desc": "Administración de cupos del CESFAM.",
     "category": "support",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": false,
     "type": "single",
     "url": "https://www.cesfamtic.com/cupos-cesfam/"
@@ -140,7 +140,7 @@
     "icon": "calendarX",
     "desc": "Gestión para bloqueos de agenda",
     "category": "support",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": true,
     "type": "single",
     "url": "https://bloqueapp-f3a22.web.app/"
@@ -151,7 +151,7 @@
     "icon": "globe",
     "desc": "Acceso al sistema de controles infantiles.",
     "category": "clinico",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": true,
     "type": "single",
     "url": "https://www.cesfamtic.com/controles/"
@@ -165,7 +165,7 @@
     "badge": "TI",
     "highlight": true,
     "type": "single",
-    "url": "https://cesfamtic.com/eterniti"
+    "url": "https://cesfamlu.cl/eterniti/"
   },
   {
     "id": "inventarioVacunas",
@@ -184,7 +184,7 @@
     "icon": "globe",
     "desc": "Módulo Establecimientos de Salud",
     "category": "clinico",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": true,
     "type": "single",
     "url": "https://midas.minsal.cl/establecimientos_salud"
@@ -226,7 +226,7 @@
     "icon": "shoppingBag",
     "desc": "Acceso al portal Mercado Público.",
     "category": "support",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": true,
     "type": "single",
     "url": "https://www.mercadopublico.cl/Home"
@@ -257,7 +257,7 @@
     "icon": "messageBot",
     "desc": "Apoyo a agentes SOME",
     "category": "support",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": false,
     "type": "single",
     "url": "https://bot.desamlu.cl/login.php"
@@ -301,7 +301,7 @@
     "icon": "heartPulse",
     "desc": "Sistema de registro único de VIH",
     "category": "clinico",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": false,
     "type": "single",
     "url": "https://survih.minsal.cl/Login.aspx"
@@ -334,7 +334,7 @@
     "icon": "pill",
     "desc": "Plataforma Prescripción de receta MINSAL",
     "category": "clinico",
-    "badge": "NUEVO",
+    "badge": "Nuevo",
     "highlight": false,
     "type": "single",
     "url": "https://prescripcion-receta.minsal.cl/auth/login"

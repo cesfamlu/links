@@ -50,7 +50,7 @@
     // Los resultados de laboratorio requieren escoger plataforma según fecha.
     if (tool.sourceId === 'visor') return `<button class="card-open" type="button" data-open="${escape(tool.key)}" aria-label="Ver los ${tool.links.length} accesos de ${escape(tool.title)}">Elegir acceso <span>${tool.links.length} ${icon('chevronDown')}</span></button>`;
     const primary = tool.links[0];
-    const label = tool.links.length > 1 ? primary.label : 'Abrir herramienta';
+    const label = tool.links.length > 1 ? primary.label : 'Abrir';
     const link = `<a class="card-open" href="${escape(primary.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escape(tool.title)}${tool.links.length > 1 ? ': ' + escape(primary.label) : ''} en una nueva pestaña${primary.internal ? '. Requiere red interna' : ''}">${escape(label)}${icon('externalLink')}</a>`;
     const options = tool.links.length > 1 ? `<button class="card-alternatives" type="button" data-open="${escape(tool.key)}" aria-label="Ver los ${tool.links.length} accesos de ${escape(tool.title)}" title="Ver todos los accesos y contingencias">${tool.links.length}${icon('chevronDown')}</button>` : '';
     return link + options;
@@ -75,9 +75,9 @@
     $$('[data-view]').filter((el) => el.tagName === 'BUTTON').forEach((button) => {
       const active = button.dataset.view === state.view; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active));
     });
-    $('#catalog-size').textContent = state.error ? 'Directorio no disponible' : state.loading ? 'Cargando directorio' : `${state.tools.length} herramientas · ${state.tools.reduce((count, tool) => count + tool.links.length, 0)} accesos`;
+    $('#catalog-size').textContent = state.error ? 'Catálogo no disponible' : state.loading ? 'Cargando catálogo' : `${state.tools.length} herramientas · ${state.tools.reduce((count, tool) => count + tool.links.length, 0)} accesos`;
     $('#favorite-count').textContent = favoritesCount;
-    $('#directory-title').textContent = state.favoritesOnly ? 'MIS FAVORITOS' : state.query.trim() ? 'RESULTADOS' : 'ACCESOS DEL SISTEMA';
+    $('#directory-title').textContent = state.favoritesOnly ? 'Mis favoritos' : state.query.trim() ? 'Resultados' : 'Catálogo';
     $('#result-count').textContent = state.error ? 'No disponible' : state.loading ? 'Cargando…' : `${filtered.length} ${filtered.length === 1 ? 'herramienta' : 'herramientas'}`;
     $('#directory').setAttribute('aria-busy', String(state.loading));
     $$('[data-count]').forEach((el) => { el.textContent = state.loading || state.error ? '—' : el.dataset.count === 'all' ? countBase.length : countBase.filter((tool) => tool.category === el.dataset.count).length; });
@@ -88,8 +88,8 @@
     $('#search-summary').textContent = [state.query.trim() ? `Búsqueda: «${state.query.trim()}»` : '', state.category !== 'all' ? categories[state.category] : '', state.favoritesOnly ? 'En tus favoritos' : ''].filter(Boolean).join(' · ');
     $('#empty-state').hidden = state.loading || state.error || filtered.length > 0;
     const noFavorites = state.favoritesOnly && !favoritesCount;
-    $('#empty-title').textContent = noFavorites ? 'TUS ACCESOS, A MANO' : 'SIN RESULTADOS';
-    $('#empty-description').textContent = noFavorites ? 'Marca la estrella de una herramienta para encontrarla aquí. Tus favoritos se guardan en este navegador.' : 'Prueba otra búsqueda o restablece los filtros para ver el directorio completo.';
+    $('#empty-title').textContent = noFavorites ? 'Sin favoritos' : 'Sin resultados';
+    $('#empty-description').textContent = noFavorites ? 'Marca la estrella de una herramienta para verla aquí. Se guarda en este navegador.' : 'Prueba otra búsqueda o restablece los filtros.';
     $('#empty-icon').innerHTML = icon(noFavorites ? 'star' : 'search');
     $('#load-error').hidden = !state.error;
   }
@@ -183,7 +183,7 @@
     const opener = event.target.closest('[data-open], [data-tool-id]');
     if (opener) {
       const tool = state.tools.find((item) => opener.dataset.open ? item.key === opener.dataset.open : item.sourceId === opener.dataset.toolId);
-      if (tool) openAccess(tool, opener); else toast('El directorio todavía no está disponible.');
+      if (tool) openAccess(tool, opener); else toast('El catálogo todavía no está disponible.');
     }
     const close = event.target.closest('[data-close-dialog]');
     if (close) close.closest('dialog').close();
@@ -271,14 +271,12 @@
     if (event.key === VIEW_KEY || event.key === null) { state.view = event.newValue === 'list' ? 'list' : 'grid'; render(); }
   });
 
-  const dateFormatter = new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', weekday: 'long', day: 'numeric', month: 'long' });
-  const clockFormatter = new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  // Hora en la barra común: HH:MM, igual que en Soporte.
+  const clockFormatter = new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit', hour12: false });
   function tick() {
     if (document.hidden) return;
     const now = new Date();
-    $('#today').textContent = dateFormatter.format(now); $('#today').dateTime = now.toISOString();
     $('#clock-time').textContent = clockFormatter.format(now); $('#clock-time').dateTime = now.toISOString();
-    $('#year').textContent = new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', year: 'numeric' }).format(now);
   }
   $$('[data-icon]').forEach((element) => { element.innerHTML = icon(element.dataset.icon); });
   window.CesfamPortal = { state, escape, icon, openDialog };

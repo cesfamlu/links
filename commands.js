@@ -10,7 +10,7 @@
 
   function render() {
     const entries = commandEntries(state.tools, input.value);
-    count.textContent = entries.length ? `${entries.length} accesos · elige el destino que necesitas` : state.loading ? 'Cargando directorio…' : state.error ? 'El directorio no está disponible. Reintenta desde la página principal.' : 'Sin resultados. Prueba otro nombre o una contingencia.';
+    count.textContent = entries.length ? `${entries.length} ${entries.length === 1 ? 'acceso' : 'accesos'}` : state.loading ? 'Cargando catálogo…' : state.error ? 'El catálogo no está disponible. Reintenta desde la página principal.' : 'Sin resultados. Prueba otro nombre o una contingencia.';
     list.innerHTML = entries.map(({ tool, link }) => `<li><a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${icon(tool.icon)}<span><strong>${escape(tool.title)}${link.internal ? ' · Red interna' : ''}</strong><small>${escape(tool.links.length > 1 ? link.label : tool.description)}</small></span>${icon('externalLink')}<span class="sr-only"> (nueva pestaña)</span></a></li>`).join('');
   }
 
